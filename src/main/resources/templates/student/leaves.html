@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>请假申请</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<main class="app">
+    <header class="topbar">
+        <h1>请假申请</h1>
+    </header>
+
+    <section class="content">
+        <p th:if="${message}" class="flash" th:text="${message}">提示</p>
+
+        <div th:if="${#lists.isEmpty(leaves)}" class="empty">
+            <div class="empty-illustration">书</div>
+            <p>当前暂无进行中的请假申请</p>
+            <a class="btn block" th:href="@{/student/leaves/new}">发起请假</a>
+        </div>
+
+        <div th:if="${!#lists.isEmpty(leaves)}">
+            <div class="card profile-card">
+                <div class="card-title">
+                    <div>
+                        <h2 th:text="${student.name}">张小白</h2>
+                        <div class="muted small" th:text="${student.college + ' · ' + student.className}">电子信息工程学院</div>
+                    </div>
+                    <a class="btn" th:href="@{/student/leaves/new}">发起请假</a>
+                </div>
+            </div>
+
+            <a th:each="leave : ${leaves}" class="card leave-card" th:href="@{/student/leaves/{id}(id=${leave.id})}">
+                <div class="card-title">
+                    <h3 th:text="${leave.leaveType + ' · ' + leave.durationLabel}">探亲 · 2天</h3>
+                    <span th:class="'status ' + (${leave.status.name() == 'APPROVED'} ? 'status-approved' : (${leave.status.name() == 'REJECTED'} ? 'status-rejected' : (${leave.status.name() == 'CANCELLED'} ? 'status-cancelled' : 'status-pending')))"
+                          th:text="${leave.status.label}">审批中</span>
+                </div>
+                <div class="row compact-row">
+                    <span class="label">开始时间</span>
+                    <span class="value" th:text="${#temporals.format(leave.startTime, 'yyyy-MM-dd HH:mm')}">2026-05-27 09:00</span>
+                </div>
+                <div class="row compact-row">
+                    <span class="label">结束时间</span>
+                    <span class="value" th:text="${#temporals.format(leave.endTime, 'yyyy-MM-dd HH:mm')}">2026-05-29 18:00</span>
+                </div>
+                <div class="row compact-row">
+                    <span class="label">目的地</span>
+                    <span class="value" th:text="${leave.destinationProvince + ' ' + leave.destinationCity}">湖北省 武汉市</span>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <nav th:replace="~{fragments/layout :: studentNav(${active})}"></nav>
+</main>
+</body>
+</html>

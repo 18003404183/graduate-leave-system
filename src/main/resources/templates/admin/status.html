@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>实时请假状态</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<main class="app">
+    <header class="topbar">
+        <h1>实时请假状态</h1>
+        <nav class="tabs">
+            <a class="tab active" href="#">请假中(在校)</a>
+            <a class="tab" href="#">请假中(已离校)</a>
+            <a class="tab" href="#">未请假(在校)</a>
+        </nav>
+        <form class="search" th:action="@{/admin/status}" method="get">
+            <input name="keyword" th:value="${keyword}" placeholder="请输入姓名/学号模糊查询">
+        </form>
+    </header>
+
+    <section class="content">
+        <p class="notice">请假中学生状态由审批、返校申请和学生当前在校状态共同决定。</p>
+        <div th:each="student : ${students}" class="card">
+            <div class="card-title">
+                <h3 th:text="${student.name}">张小白</h3>
+                <span class="muted" th:text="${student.studentNo}">2020090911004</span>
+            </div>
+            <div class="row"><span class="label">学院</span><span class="value" th:text="${student.college}">学院</span></div>
+            <div class="row"><span class="label">当前状态</span><span class="value" th:text="${student.onCampus ? '在校' : '已离校'}">在校</span></div>
+            <p class="muted small">可结合审批记录查看最近一次请假和返校情况。</p>
+        </div>
+    </section>
+
+    <nav th:replace="~{fragments/layout :: adminNav(${active})}"></nav>
+</main>
+</body>
+</html>

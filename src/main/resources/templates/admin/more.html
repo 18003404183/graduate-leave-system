@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>更多功能</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<main class="app">
+    <header class="topbar">
+        <h1>更多功能</h1>
+    </header>
+
+    <section class="content">
+        <div class="more-list">
+            <a class="more-item" th:href="@{/admin/rank}">
+                <span>次数排名</span>
+                <strong>›</strong>
+            </a>
+            <a class="more-item" th:href="@{/student/leaves}">
+                <span>切换到学生端</span>
+                <strong>›</strong>
+            </a>
+            <a class="more-item" th:href="@{/admin/records}">
+                <span>审批记录</span>
+                <strong>›</strong>
+            </a>
+            <a class="more-item" th:href="@{/admin/status}">
+                <span>实时请假状态</span>
+                <strong>›</strong>
+            </a>
+            <a class="more-item" th:href="@{/admin/statistics}">
+                <span>请假统计</span>
+                <strong>›</strong>
+            </a>
+            <form th:action="@{/logout}" method="post">
+                <button class="more-item more-button" type="submit">
+                    <span>退出登录</span>
+                    <strong>›</strong>
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <nav th:replace="~{fragments/layout :: adminNav(${active})}"></nav>
+</main>
+</body>
+</html>

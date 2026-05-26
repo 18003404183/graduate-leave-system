@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>返校审批</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<main class="app">
+    <header class="topbar">
+        <h1>请假审批</h1>
+        <nav class="tabs">
+            <a class="tab" th:href="@{/admin/leaves}">请假审批</a>
+            <a class="tab active" th:href="@{/admin/returns}">返校审批</a>
+            <a class="tab" th:href="@{/admin/overdue}">超时未归</a>
+            <a class="tab" th:href="@{/admin/rank}">次数排名</a>
+        </nav>
+    </header>
+
+    <section class="content">
+        <p class="notice" th:text="${'返校待审批 ' + #lists.size(returns) + ' 人'}">返校待审批 1 人</p>
+        <div th:if="${#lists.isEmpty(returns)}" class="empty">
+            <div class="empty-illustration">返</div>
+            <p>暂无待审批返校申请</p>
+        </div>
+        <a th:each="request : ${returns}" class="card" th:href="@{/admin/returns/{id}(id=${request.id})}">
+            <div class="card-title">
+                <div>
+                    <h3 th:text="${request.leaveRequest.student.name}">张小白</h3>
+                    <div class="muted small" th:text="${request.leaveRequest.student.studentNo}">2020090911004</div>
+                </div>
+                <span class="status status-pending" th:text="${request.delayed ? '延期返校' : '正常返校'}">正常返校</span>
+            </div>
+            <div class="row"><span class="label">请假类型</span><span class="value" th:text="${request.leaveRequest.leaveType}">回家</span></div>
+            <div class="row"><span class="label">申请时间</span><span class="value" th:text="${#temporals.format(request.createdAt, 'yyyy-MM-dd HH:mm')}">时间</span></div>
+            <p class="muted small" th:text="${request.reason ?: '学生申请正常返校'}">返校理由</p>
+            <div class="button-row">
+                <span class="muted small" th:text="${nextSteps[request.id] != null ? nextSteps[request.id].approverRole + '待审批' : '流程已结束'}">返校待审批</span>
+                <span class="btn">查看详情</span>
+            </div>
+        </a>
+    </section>
+
+    <nav th:replace="~{fragments/layout :: adminNav(${active})}"></nav>
+</main>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>超时未归</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<main class="app">
+    <header class="topbar">
+        <h1>请假审批</h1>
+        <nav class="tabs">
+            <a class="tab" th:href="@{/admin/leaves}">请假审批</a>
+            <a class="tab" th:href="@{/admin/returns}">返校审批</a>
+            <a class="tab active" th:href="@{/admin/overdue}">超时未归</a>
+            <a class="tab" th:href="@{/admin/rank}">次数排名</a>
+        </nav>
+    </header>
+
+    <section class="content">
+        <p class="notice" th:text="${'超过请假/延期返校结束时间还未返校 ' + #lists.size(leaves) + ' 人'}">超时未归 1 人</p>
+        <div th:if="${#lists.isEmpty(leaves)}" class="empty">
+            <div class="empty-illustration">✓</div>
+            <p>暂无超时未归学生</p>
+        </div>
+        <a th:each="leave : ${leaves}" class="card" th:href="@{/admin/leaves/{id}(id=${leave.id})}">
+            <div class="card-title">
+                <h3 th:text="${leave.student.name}">张小白</h3>
+                <span class="muted" th:text="${leave.student.studentNo}">2020090911004</span>
+            </div>
+            <div class="row"><span class="label">结束时间</span><span class="value text-danger" th:text="${#temporals.format(leave.endTime, 'yyyy-MM-dd HH:mm')}">时间</span></div>
+            <p class="muted small" th:text="${leave.reason}">请假理由</p>
+            <p class="small text-warning">学生待申请返校</p>
+        </a>
+    </section>
+
+    <nav th:replace="~{fragments/layout :: adminNav(${active})}"></nav>
+</main>
+</body>
+</html>

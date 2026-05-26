@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>请假详情</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<main class="app">
+    <header class="topbar">
+        <a class="back" th:href="@{/student/leaves}">‹</a>
+        <h1>请假申请</h1>
+    </header>
+
+    <section class="content">
+        <p th:if="${message}" class="flash" th:text="${message}">提示</p>
+        <p th:if="${leave.status.name() == 'APPROVED'}" class="notice">当前请假审批已通过，请在结束时间前按要求申请返校。</p>
+
+        <div class="card">
+            <div class="card-title">
+                <div>
+                    <h2 th:text="${leave.student.name + ' 提交的请假'}">张小白 提交的请假</h2>
+                    <div class="muted small" th:text="${leave.student.college}">电子信息工程学院</div>
+                </div>
+                <span th:class="'status ' + (${leave.status.name() == 'APPROVED'} ? 'status-approved' : (${leave.status.name() == 'REJECTED'} ? 'status-rejected' : (${leave.status.name() == 'CANCELLED'} ? 'status-cancelled' : 'status-pending')))"
+                      th:text="${leave.status.label}">审批中</span>
+            </div>
+            <div class="row"><span class="label">所在年级</span><span class="value" th:text="${leave.student.grade}">2023</span></div>
+            <div class="row"><span class="label">所在专业</span><span class="value" th:text="${leave.student.major}">电子信息工程专业</span></div>
+            <div class="row"><span class="label">所在班级</span><span class="value" th:text="${leave.student.className}">202301班</span></div>
+        </div>
+
+        <div class="card">
+            <h3 th:text="${'请假时长：' + leave.durationLabel}">请假时长：2天</h3>
+            <div class="row"><span class="label">开始时间</span><span class="value" th:text="${#temporals.format(leave.startTime, 'yyyy-MM-dd HH:mm')}">2026-05-27 09:00</span></div>
+            <div class="row"><span class="label">结束时间</span><span class="value" th:text="${#temporals.format(leave.endTime, 'yyyy-MM-dd HH:mm')}">2026-05-29 18:00</span></div>
+            <p class="muted small">请假理由</p>
+            <p th:text="${leave.reason}">请假理由</p>
+        </div>
+
+        <div class="card">
+            <h3>申请详情</h3>
+            <div class="row"><span class="label">是否离开武汉</span><span class="value" th:text="${leave.leavingWuhan ? '是' : '否'}">是</span></div>
+            <div class="row"><span class="label">请假类型</span><span class="value" th:text="${leave.leaveType}">探亲</span></div>
+            <p class="muted small">离校目的地</p>
+            <p th:text="${leave.destinationSummary}">湖北省 武汉市 洪山区</p>
+        </div>
+
+        <div class="card">
+            <h3>附件</h3>
+            <p th:if="${#lists.isEmpty(leave.attachmentNames)}" class="muted small">暂无附件</p>
+            <p th:each="attachment : ${leave.attachmentNames}" th:text="${attachment}">证明材料.jpg</p>
+        </div>
+
+        <div class="card">
+            <h3>紧急联络</h3>
+            <div class="row"><span class="label">本人联系电话</span><span class="value" th:text="${leave.phone}">15300000000</span></div>
+            <div class="row"><span class="label">紧急联系人姓名</span><span class="value" th:text="${leave.emergencyContactName}">张三</span></div>
+            <div class="row"><span class="label">紧急联系人电话</span><span class="value" th:text="${leave.emergencyContactPhone}">13800000000</span></div>
+        </div>
+
+        <div class="card">
+            <h3>请假流程</h3>
+            <div th:replace="~{fragments/layout :: approvalTimeline(${leave.approvalSteps})}"></div>
+        </div>
+
+        <div class="card" th:if="${!#lists.isEmpty(leave.returnRequests)}">
+            <h3>返校/延期记录</h3>
+            <div th:each="request : ${leave.returnRequests}">
+                <div class="row">
+                    <span class="label" th:text="${request.delayed ? '延期返校' : '申请返校'}">申请返校</span>
+                    <span class="value" th:text="${request.status.label}">审批中</span>
+                </div>
+                <p class="muted small" th:if="${request.delayed}" th:text="${'延期至：' + request.delayedReturnDate}">延期至</p>
+            </div>
+        </div>
+
+        <div class="button-row" th:if="${leave.status.name() == 'PENDING'}">
+            <form th:action="@{/student/leaves/{id}/cancel(id=${leave.id})}" method="post">
+                <button class="btn danger" type="submit">撤销申请</button>
+            </form>
+            <a class="btn secondary" th:href="@{/student/leaves}">返回列表</a>
+        </div>
+        <div class="button-row" th:if="${leave.status.name() == 'APPROVED' && !leave.hasActiveReturnRequest()}">
+            <a class="btn block" th:href="@{/student/leaves/{id}/return(id=${leave.id})}">申请返校</a>
+        </div>
+        <div class="button-row" th:if="${leave.status.name() == 'REJECTED' || leave.status.name() == 'CANCELLED'}">
+            <a class="btn secondary" th:href="@{/student/leaves}">返回列表</a>
+            <a class="btn" th:href="@{/student/leaves/new}">重新申请</a>
+        </div>
+    </section>
+
+    <nav th:replace="~{fragments/layout :: studentNav(${active})}"></nav>
+</main>
+</body>
+</html>

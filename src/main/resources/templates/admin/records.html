@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>审批记录</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<main class="app">
+    <header class="topbar">
+        <h1>审批记录</h1>
+        <form class="search" th:action="@{/admin/records}" method="get">
+            <input name="keyword" th:value="${keyword}" placeholder="请输入姓名/学号模糊查询">
+        </form>
+    </header>
+
+    <section class="content">
+        <div class="button-row">
+            <a class="btn secondary" th:href="@{/admin/records}">全部</a>
+            <a class="btn secondary" th:href="@{/admin/leaves}">我审批的</a>
+            <a class="btn secondary" th:href="@{/admin/returns}">抄送我的</a>
+        </div>
+
+        <a th:each="leave : ${leaves}" class="card" th:href="@{/admin/leaves/{id}(id=${leave.id})}">
+            <div class="card-title">
+                <h3 th:text="${leave.student.name}">张小白</h3>
+                <span class="muted" th:text="${leave.student.studentNo}">2020090911004</span>
+            </div>
+            <div class="row"><span class="label">请假类型</span><span class="value" th:text="${leave.leaveType}">回家</span></div>
+            <div class="row"><span class="label">申请时间</span><span class="value" th:text="${#temporals.format(leave.createdAt, 'yyyy-MM-dd HH:mm')}">时间</span></div>
+            <p class="muted small" th:text="${leave.reason}">请假理由</p>
+        </a>
+    </section>
+
+    <nav th:replace="~{fragments/layout :: adminNav(${active})}"></nav>
+</main>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>发起请假</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<main class="app">
+    <header class="topbar">
+        <a class="back" th:href="@{/student/leaves}">‹</a>
+        <h1>请假申请</h1>
+    </header>
+
+    <form class="form-card" th:action="@{/student/leaves}" th:object="${form}" method="post">
+        <div th:if="${#fields.hasGlobalErrors()}" class="error-summary">
+            <div th:each="err : ${#fields.globalErrors()}" th:text="${err}">错误提示</div>
+        </div>
+
+        <section class="form-section">
+            <div class="split">
+                <div class="field">
+                    <label>是否离开武汉</label>
+                    <select th:field="*{leavingWuhan}">
+                        <option th:value="true">是</option>
+                        <option th:value="false">否</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label>请假类型</label>
+                    <select th:field="*{leaveType}">
+                        <option value="回家">回家</option>
+                        <option value="探亲">探亲</option>
+                        <option value="就医">就医</option>
+                        <option value="实习">实习</option>
+                        <option value="其他">其他</option>
+                    </select>
+                    <span class="field-error" th:errors="*{leaveType}"></span>
+                </div>
+            </div>
+        </section>
+
+        <section class="form-section">
+            <div class="card-title">
+                <h3>离校目的地</h3>
+                <span class="muted small">非出发地</span>
+            </div>
+            <div class="split">
+                <div class="field">
+                    <label>所在省份</label>
+                    <input th:field="*{destinationProvince}" placeholder="如：湖北省">
+                    <span class="field-error" th:errors="*{destinationProvince}"></span>
+                </div>
+                <div class="field">
+                    <label>所在城市</label>
+                    <input th:field="*{destinationCity}" placeholder="如：武汉市">
+                    <span class="field-error" th:errors="*{destinationCity}"></span>
+                </div>
+            </div>
+            <div class="field">
+                <label>详细地址</label>
+                <textarea th:field="*{destinationAddress}" placeholder="请填写小区名、门牌号等详细地址"></textarea>
+                <span class="field-error" th:errors="*{destinationAddress}"></span>
+            </div>
+        </section>
+
+        <section class="form-section">
+            <div class="field">
+                <label>开始时间</label>
+                <input type="datetime-local" id="startTime" name="startTime"
+                       th:value="${form.startTime != null ? #temporals.format(form.startTime, 'yyyy-MM-dd''T''HH:mm') : ''}">
+                <span class="field-error" th:errors="*{startTime}"></span>
+            </div>
+            <div class="field">
+                <label>结束时间</label>
+                <input type="datetime-local" id="endTime" name="endTime"
+                       th:value="${form.endTime != null ? #temporals.format(form.endTime, 'yyyy-MM-dd''T''HH:mm') : ''}">
+                <span class="field-error" th:errors="*{endTime}"></span>
+            </div>
+        </section>
+
+        <section class="form-section">
+            <div class="field">
+                <label>请假理由</label>
+                <textarea th:field="*{reason}" maxlength="100" placeholder="请详细填写请假理由，便于辅导员快速审核"></textarea>
+                <span class="field-error" th:errors="*{reason}"></span>
+            </div>
+            <div class="field">
+                <label>附件名称</label>
+                <input th:field="*{attachmentNames}" placeholder="多个附件用逗号分隔，如：医院证明.jpg">
+            </div>
+        </section>
+
+        <section class="form-section">
+            <div class="field">
+                <label>本人联系电话</label>
+                <input th:field="*{phone}" th:value="${student.phone}" placeholder="请输入手机号">
+                <span class="field-error" th:errors="*{phone}"></span>
+            </div>
+            <div class="field">
+                <label>紧急联系人姓名</label>
+                <input th:field="*{emergencyContactName}" placeholder="请输入紧急联系人姓名">
+                <span class="field-error" th:errors="*{emergencyContactName}"></span>
+            </div>
+            <div class="field">
+                <label>紧急联系人电话</label>
+                <input th:field="*{emergencyContactPhone}" placeholder="请输入紧急联系人电话">
+                <span class="field-error" th:errors="*{emergencyContactPhone}"></span>
+            </div>
+        </section>
+
+        <section class="form-section">
+            <h3>请假流程</h3>
+            <p class="muted small">系统会根据请假时长自动生成审批节点；超过8周将按学校规定拦截。</p>
+            <div class="timeline">
+                <div class="step"><strong>审批人(导师)</strong><div class="muted small">张三</div></div>
+                <div class="step"><strong>审批人(辅导员)</strong><div class="muted small">王贰</div></div>
+                <div class="step"><strong>长假加签</strong><div class="muted small">党委副书记、分管副院长、党委书记</div></div>
+            </div>
+        </section>
+
+        <section class="form-section stack-actions">
+            <button class="btn block" type="submit">提交</button>
+            <a class="btn secondary block" th:href="@{/student/leaves}">返回请假列表</a>
+        </section>
+    </form>
+    <script th:replace="~{fragments/layout :: appScript}"></script>
+</main>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>请假记录</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<main class="app">
+    <header class="topbar">
+        <h1>请假记录</h1>
+    </header>
+
+    <section class="content">
+        <div th:if="${#lists.isEmpty(leaves)}" class="empty">
+            <div class="empty-illustration">记</div>
+            <p>暂无请假记录</p>
+            <a class="btn block" th:href="@{/student/leaves/new}">发起请假</a>
+        </div>
+        <a th:each="leave : ${leaves}" class="card" th:href="@{/student/leaves/{id}(id=${leave.id})}">
+            <div class="card-title">
+                <h3 th:text="${leave.leaveType}">回家</h3>
+                <span class="muted" th:text="${leave.status.label}">已通过</span>
+            </div>
+            <div class="row"><span class="label">申请时间</span><span class="value" th:text="${#temporals.format(leave.createdAt, 'yyyy-MM-dd HH:mm')}">2026-05-26 10:00</span></div>
+            <div class="row"><span class="label">请假时间</span><span class="value" th:text="${leave.durationLabel}">2天</span></div>
+            <p class="muted small" th:text="${leave.reason}">请假理由</p>
+        </a>
+    </section>
+
+    <nav th:replace="~{fragments/layout :: studentNav(${active})}"></nav>
+</main>
+</body>
+</html>

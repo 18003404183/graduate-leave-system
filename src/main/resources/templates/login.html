@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>登录</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<main class="app login-app">
+    <section class="login-panel">
+        <div class="login-brand">
+            <span class="login-mark">假</span>
+            <div>
+                <h1>研究生请假系统</h1>
+                <p>请使用学生或审批账号登录</p>
+            </div>
+        </div>
+
+        <p th:if="${error}" class="error-summary" th:text="${error}">账号或密码不正确</p>
+
+        <form class="form-section login-form" th:action="@{/login}" method="post">
+            <input type="hidden" name="redirect" th:value="${redirect}">
+            <div class="login-tabs">
+                <a th:classappend="${role != 'admin'} ? 'active'" th:href="@{/login(role='student', redirect=${redirect})}">学生登录</a>
+                <a th:classappend="${role == 'admin'} ? 'active'" th:href="@{/login(role='admin', redirect=${redirect})}">审批登录</a>
+            </div>
+            <div class="field">
+                <label>账号</label>
+                <input name="username" autocomplete="username" th:placeholder="${role == 'admin'} ? 'admin' : '2020090911004'">
+            </div>
+            <div class="field">
+                <label>密码</label>
+                <input name="password" type="password" autocomplete="current-password" placeholder="请输入密码">
+            </div>
+            <input type="hidden" name="role" th:value="${role}">
+            <button class="btn block" type="submit">登录</button>
+        </form>
+
+        <div class="login-demo card">
+            <div class="row">
+                <span class="label">学生账号</span>
+                <span class="value">2020090911004 / 123456</span>
+            </div>
+            <div class="row">
+                <span class="label">审批账号</span>
+                <span class="value">admin / admin123</span>
+            </div>
+        </div>
+    </section>
+    <script th:replace="~{fragments/layout :: appScript}"></script>
+</main>
+</body>
+</html>

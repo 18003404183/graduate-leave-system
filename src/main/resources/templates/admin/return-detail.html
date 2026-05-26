@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>返校审批详情</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<main class="app">
+    <header class="topbar">
+        <a class="back" th:href="@{/admin/returns}">‹</a>
+        <h1>返校审批详情</h1>
+    </header>
+
+    <section class="content">
+        <p th:if="${message}" class="flash" th:text="${message}">提示</p>
+
+        <div class="card">
+            <div class="card-title">
+                <div>
+                    <h2 th:text="${returnRequest.leaveRequest.student.name + ' 提交的返校申请'}">张小白 提交的返校申请</h2>
+                    <div class="muted small" th:text="${returnRequest.leaveRequest.student.college}">电子信息工程学院</div>
+                </div>
+                <span class="status status-pending" th:text="${returnRequest.status.label}">审批中</span>
+            </div>
+            <div class="row"><span class="label">返校类型</span><span class="value" th:text="${returnRequest.delayed ? '延期返校' : '正常返校'}">正常返校</span></div>
+            <div class="row" th:if="${returnRequest.delayed}"><span class="label">延期返校时间</span><span class="value" th:text="${returnRequest.delayedReturnDate}">2026-06-01</span></div>
+            <div class="row"><span class="label">关联请假</span><span class="value" th:text="${returnRequest.leaveRequest.leaveType + ' · ' + returnRequest.leaveRequest.durationLabel}">回家 · 2天</span></div>
+            <p class="muted small">返校理由</p>
+            <p th:text="${returnRequest.reason ?: '学生申请正常返校'}">返校理由</p>
+        </div>
+
+        <div class="card">
+            <h3>返校申请流程</h3>
+            <div th:replace="~{fragments/layout :: approvalTimeline(${returnRequest.approvalSteps})}"></div>
+        </div>
+
+        <div class="button-row" th:if="${returnRequest.status.name() == 'PENDING'}">
+            <form th:action="@{/admin/returns/{id}/reject(id=${returnRequest.id})}" method="post">
+                <button class="btn danger" type="submit">拒绝返校</button>
+            </form>
+            <form th:action="@{/admin/returns/{id}/approve(id=${returnRequest.id})}" method="post">
+                <button class="btn" type="submit">同意返校</button>
+            </form>
+        </div>
+    </section>
+
+    <nav th:replace="~{fragments/layout :: adminNav(${active})}"></nav>
+</main>
+</body>
+</html>

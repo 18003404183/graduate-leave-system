@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>请假审批</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<main class="app">
+    <header class="topbar">
+        <h1>请假审批</h1>
+        <nav class="tabs">
+            <a class="tab active" th:href="@{/admin/leaves}">请假审批</a>
+            <a class="tab" th:href="@{/admin/returns}">返校审批</a>
+            <a class="tab" th:href="@{/admin/overdue}">超时未归</a>
+            <a class="tab" th:href="@{/admin/rank}">次数排名</a>
+        </nav>
+    </header>
+
+    <section class="content">
+        <p class="notice" th:text="${'请假待审批 ' + #lists.size(leaves) + ' 人'}">请假待审批 1 人</p>
+        <div th:if="${#lists.isEmpty(leaves)}" class="empty">
+            <div class="empty-illustration">审</div>
+            <p>暂无待审批请假申请</p>
+        </div>
+        <a th:each="leave : ${leaves}" class="card" th:href="@{/admin/leaves/{id}(id=${leave.id})}">
+            <div class="card-title">
+                <div>
+                    <h3 th:text="${leave.student.name}">张小白</h3>
+                    <div class="muted small" th:text="${leave.student.studentNo}">2020090911004</div>
+                </div>
+                <span class="avatar" th:text="${#strings.substring(leave.student.name, 0, 1)}">张</span>
+            </div>
+            <div class="row"><span class="label">请假类型</span><span class="value" th:text="${leave.leaveType}">回家</span></div>
+            <div class="row"><span class="label">申请时间</span><span class="value" th:text="${#temporals.format(leave.createdAt, 'yyyy-MM-dd HH:mm')}">2026-05-26 10:00</span></div>
+            <div class="row"><span class="label">开始时间</span><span class="value" th:text="${#temporals.format(leave.startTime, 'yyyy-MM-dd HH:mm')}">2026-05-27 09:00</span></div>
+            <div class="row"><span class="label">结束时间</span><span class="value" th:text="${#temporals.format(leave.endTime, 'yyyy-MM-dd HH:mm')}">2026-05-29 18:00</span></div>
+            <p class="muted small" th:text="${leave.reason}">请假理由</p>
+            <div class="button-row">
+                <span class="muted small" th:text="${nextSteps[leave.id] != null ? nextSteps[leave.id].approverRole + '待审批' : '流程已结束'}">请假待审批</span>
+                <span class="btn">查看详情</span>
+            </div>
+        </a>
+    </section>
+
+    <nav th:replace="~{fragments/layout :: adminNav(${active})}"></nav>
+</main>
+</body>
+</html>

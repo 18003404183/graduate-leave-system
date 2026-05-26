@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<body>
+<th:block th:fragment="studentNav(active)">
+    <nav class="bottom-nav">
+        <a th:href="@{/student/leaves}" th:classappend="${active == 'studentLeaves'} ? 'active'">
+            <span class="icon">□</span>请假申请
+        </a>
+        <a th:href="@{/student/records}" th:classappend="${active == 'studentRecords'} ? 'active'">
+            <span class="icon">▤</span>请假记录
+        </a>
+        <a th:href="@{/student/more}" th:classappend="${active == 'studentMore' || active == 'contacts'} ? 'active'">
+            <span class="icon">▦</span>更多功能
+        </a>
+    </nav>
+    <script th:src="@{/js/app.js(v=2)}"></script>
+</th:block>
+<script th:fragment="appScript" th:src="@{/js/app.js(v=2)}"></script>
+
+<th:block th:fragment="adminNav(active)">
+    <nav class="bottom-nav">
+        <a th:href="@{/admin/leaves}" th:classappend="${active == 'leaves' || active == 'returns' || active == 'overdue' || active == 'rank'} ? 'active'">
+            <span class="icon">▣</span>请假审批
+        </a>
+        <a th:href="@{/admin/statistics}" th:classappend="${active == 'statistics'} ? 'active'">
+            <span class="icon">◔</span>数据统计
+        </a>
+        <a th:href="@{/admin/records}" th:classappend="${active == 'records' || active == 'status' || active == 'more'} ? 'active'">
+            <span class="icon">▤</span>审批记录
+        </a>
+    </nav>
+    <script th:src="@{/js/app.js(v=2)}"></script>
+</th:block>
+
+<div th:fragment="approvalTimeline(steps)" class="timeline">
+    <div th:each="step : ${steps}"
+         th:class="'step ' + (${step.status.name() == 'REJECTED'} ? 'rejected' : (${step.status.name() == 'PENDING'} ? '' : 'done'))">
+        <div class="step-title">
+            <strong th:text="${step.approverRole}">审批人</strong>
+            <span class="avatar" th:text="${#strings.substring(step.approverName, 0, 1)}">张</span>
+        </div>
+        <div class="muted small" th:text="${step.approverName + '（' + step.status.label + '）'}">张三（待审批）</div>
+        <div class="small" th:if="${step.comment}" th:text="${step.comment}">审批意见</div>
+    </div>
+</div>
+</body>
+</html>

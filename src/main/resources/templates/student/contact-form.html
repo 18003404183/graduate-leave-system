@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>添加家庭联系人</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<main class="app">
+    <header class="topbar">
+        <a class="back" th:href="@{/student/more}">‹</a>
+        <h1>添加家庭联系人</h1>
+    </header>
+
+    <form class="form-card" th:action="@{/student/contacts}" th:object="${form}" method="post">
+        <p th:if="${message}" class="flash" th:text="${message}">提示</p>
+        <section class="form-section">
+            <div class="field">
+                <label>家长姓名</label>
+                <input th:field="*{name}" placeholder="请输入">
+                <span class="field-error" th:errors="*{name}"></span>
+            </div>
+            <div class="field">
+                <label>与学生关系</label>
+                <input th:field="*{relationship}" placeholder="请输入">
+                <span class="field-error" th:errors="*{relationship}"></span>
+            </div>
+            <div class="field">
+                <label>联系电话</label>
+                <input th:field="*{phone}" placeholder="请输入">
+                <span class="field-error" th:errors="*{phone}"></span>
+            </div>
+        </section>
+        <section class="form-section">
+            <button class="btn block" type="submit">提交</button>
+        </section>
+    </form>
+
+    <section class="content" th:if="${!#lists.isEmpty(contacts)}">
+        <div class="card">
+            <h3>已添加联系人</h3>
+            <div class="row" th:each="contact : ${contacts}">
+                <span th:text="${contact.name + ' · ' + contact.relationship}">家长</span>
+                <span class="value" th:text="${contact.phone}">13800000000</span>
+            </div>
+        </div>
+    </section>
+
+    <nav th:replace="~{fragments/layout :: studentNav(${active})}"></nav>
+</main>
+</body>
+</html>

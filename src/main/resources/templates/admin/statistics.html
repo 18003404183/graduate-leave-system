@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>请假统计</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<main class="app">
+    <header class="topbar">
+        <h1>请假统计</h1>
+    </header>
+
+    <section class="content">
+        <p class="notice" th:text="${'当前管辖范围学生 ' + total + ' 人'}">当前管辖范围学生 1000 人</p>
+
+        <div class="card">
+            <h3>离校目的地人数分布</h3>
+            <div class="map-placeholder">
+                <div>
+                    <strong>目的地热力分布</strong>
+                    <p class="small">按省份统计当前请假目的地</p>
+                </div>
+            </div>
+            <div class="row" th:each="entry : ${provinceStats}">
+                <span th:text="${entry.key}">湖北省</span>
+                <span class="value" th:text="${entry.value + ' 人'}">56 人</span>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>学生请假类型分布</h3>
+            <div th:each="entry : ${typeStats}">
+                <div class="row">
+                    <span th:text="${entry.key}">请假类型一</span>
+                    <span th:text="${entry.value + ' 人'}">56 人</span>
+                </div>
+                <div class="bar"><span th:style="${'width:' + (entry.value * 18 > 100 ? 100 : entry.value * 18) + '%'}"></span></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>留校与离校学生占比</h3>
+            <div class="button-row align-center">
+                <div class="donut" th:style="${'--p:' + (total == 0 ? 0 : onCampus * 100 / total) + '%'}"
+                     th:attr="data-label=${total == 0 ? '0%' : onCampus * 100 / total + '%'}"></div>
+                <div>
+                    <p><strong class="text-brand">留校</strong> <span th:text="${onCampus + ' 人'}">500 人</span></p>
+                    <p><strong class="muted">离校</strong> <span th:text="${offCampus + ' 人'}">263 人</span></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>各学院请假/返校人数</h3>
+            <div th:each="entry : ${collegeStats}">
+                <div class="row">
+                    <span th:text="${entry.key}">A学院</span>
+                    <span th:text="${entry.value + ' 人'}">56 人</span>
+                </div>
+                <div class="bar"><span th:style="${'width:' + (entry.value * 16 > 100 ? 100 : entry.value * 16) + '%'}"></span></div>
+            </div>
+        </div>
+    </section>
+
+    <nav th:replace="~{fragments/layout :: adminNav(${active})}"></nav>
+</main>
+</body>
+</html>

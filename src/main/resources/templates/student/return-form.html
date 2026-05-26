@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>返校申请</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<main class="app">
+    <header class="topbar">
+        <a class="back" th:href="@{/student/leaves/{id}(id=${leave.id})}">‹</a>
+        <h1>返校申请</h1>
+    </header>
+
+    <form class="form-card" th:action="@{/student/leaves/{id}/return(id=${leave.id})}" th:object="${form}" method="post">
+        <section class="form-section choice-group">
+            <label class="choice-card">
+                <span>
+                    <strong>申请返校</strong><br>
+                    <span class="muted small">适用于正常返校</span>
+                </span>
+                <input type="radio" th:field="*{delayed}" th:value="false">
+            </label>
+            <label class="choice-card">
+                <span>
+                    <strong>申请延期返校</strong><br>
+                    <span class="muted small">适用于遇特殊情况，延期返校</span>
+                </span>
+                <input type="radio" th:field="*{delayed}" th:value="true">
+            </label>
+        </section>
+
+        <section class="form-section">
+            <div class="field">
+                <label>延期返校时间</label>
+                <input type="date" th:field="*{delayedReturnDate}">
+                <span class="field-error" th:errors="*{delayedReturnDate}"></span>
+            </div>
+            <div class="field">
+                <label>返校/延期理由</label>
+                <textarea th:field="*{reason}" maxlength="100" placeholder="请输入返校或延期原因"></textarea>
+                <span class="field-error" th:errors="*{reason}"></span>
+            </div>
+        </section>
+
+        <section class="form-section">
+            <h3>返校申请流程</h3>
+            <div class="timeline">
+                <div class="step"><strong>审批人(导师)</strong><div class="muted small">张三</div></div>
+                <div class="step"><strong>审批人(辅导员)</strong><div class="muted small">王贰</div></div>
+                <div class="step"><strong>延期返校加签</strong><div class="muted small">学校党委副书记</div></div>
+            </div>
+        </section>
+
+        <section class="form-section stack-actions">
+            <button class="btn block" type="submit">提交申请</button>
+            <a class="btn secondary block" th:href="@{/student/leaves/{id}(id=${leave.id})}">返回请假详情</a>
+        </section>
+    </form>
+    <script th:replace="~{fragments/layout :: appScript}"></script>
+</main>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>次数排名</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<main class="app">
+    <header class="topbar">
+        <h1>请假审批</h1>
+        <nav class="tabs">
+            <a class="tab" th:href="@{/admin/leaves}">请假审批</a>
+            <a class="tab" th:href="@{/admin/returns}">返校审批</a>
+            <a class="tab" th:href="@{/admin/overdue}">超时未归</a>
+            <a class="tab active" th:href="@{/admin/rank}">次数排名</a>
+        </nav>
+    </header>
+
+    <section class="content">
+        <div class="card">
+            <div class="rank-row muted small">
+                <span>排名</span><span>姓名</span><span>月排名</span><span>年度排名</span>
+            </div>
+            <div th:each="entry, stat : ${rank}" class="rank-row">
+                <span th:text="${stat.count}">1</span>
+                <span>
+                    <span class="avatar" th:text="${#strings.substring(entry.key.name, 0, 1)}">张</span>
+                    <span th:text="${entry.key.name}">张小白</span>
+                </span>
+                <span th:text="${entry.value}">10</span>
+                <span th:text="${entry.value * 6}">60</span>
+            </div>
+        </div>
+    </section>
+
+    <nav th:replace="~{fragments/layout :: adminNav(${active})}"></nav>
+</main>
+</body>
+</html>
